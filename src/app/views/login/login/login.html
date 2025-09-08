@@ -1,0 +1,40 @@
+<div class="login-container">
+  <div class="login-card main">
+  <h2 class="main1">🔑 Iniciar Sesión</h2>
+
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <!-- Usuario -->
+    <div class="form-group">
+      <label for="username">Usuario</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        [(ngModel)]="username"
+        placeholder="Ingrese su usuario"
+      />
+    </div>
+
+    <!-- Contraseña -->
+    <div class="form-group">
+      <label for="password">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        [(ngModel)]="password"
+        placeholder="Ingrese su contraseña"
+      />
+       <p class="password-hint">
+          La contraseña debe tener al menos 8 caracteres, 1 mayúscula, 1 carácter especial y 1 número.
+        </p>
+    </div>
+
+    <button type="submit" [disabled]="!loginForm.form.valid">Ingresar</button>
+  </form>
+
+  <p class="forgot">¿Olvidaste tu contraseña?</p>
+</div>
+</div>
